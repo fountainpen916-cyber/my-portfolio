@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <!-- 作業規定：必須包含 viewport 設定以支援手機版響應式設計 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>楊芷榆｜個人簡歷與作品集</title>
+  <style>
+    /* ================= 顏色變數 ================= */
+    :root {
+      --bg-color: #F7F6F2;          
+      --surface-color: #FFFFFF;     
+      --primary-blue: #5B7083;      
+      --primary-blue-light: #EBF0F4;
+      --accent-brown: #8C7A6B;     
+      --text-main: #2F363D;         
+      --text-muted: #687078;        
+      --border-color: #E2DFD7;     
+    }
+
+    /* ================= 基礎與平滑捲動設定 ================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth; /* 作業規定：錨點平滑捲動 */
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.7;
+      letter-spacing: 0.03em;
+    }
+
+    /* 襯線標題字體 */
+    h1, h2, h3 {
+      font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ================= 頂部導覽列 ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(247, 246, 242, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: "Noto Serif TC", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-blue);
+      letter-spacing: 0.1em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: color 0.3s ease;
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-blue);
+    }
+
+    /* ================= 主要內容容器 ================= */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    section {
+      padding: 4rem 0 2rem;
+      scroll-margin-top: 60px; /* 避免點擊導覽列時標題被遮住 */
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      color: var(--primary-blue);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: var(--border-color);
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--accent-brown);
+      margin-bottom: 2rem;
+    }
+
+    /* ================= 區塊 1：個人資訊區塊 ================= */
+    .profile-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      box-shadow: 0 4px 20px rgba(91, 112, 131, 0.05);
+    }
+
+    .avatar-box {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: var(--primary-blue-light);
+      border: 3px solid var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile-info h1 {
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-main);
+    }
+
+    .profile-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      color: var(--accent-brown);
+      background-color: #F4EFEA;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .profile-bio {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .contact-btn {
+      font-size: 0.88rem;
+      padding: 0.45rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--primary-blue);
+      color: var(--primary-blue);
+      transition: all 0.3s ease;
+    }
+
+    .contact-btn:hover {
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      transform: translateY(-2px); /* hover 互動效果 */
+    }
+
+    /* ================= 區塊 2：技能展示區（目前為標籤雲版） ================= */
+    /* 註：之後做 A/B 測試時，可將此區塊改為進度條版 */
+    .skills-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .skill-tag {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.6rem 1.3rem;
+      border-radius: 30px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      cursor: default;
+    }
+
+    .skill-tag span {
+      font-size: 0.8rem;
+      color: var(--accent-brown);
+    }
+
+    /* 作業規定：hover 放大與變色動畫 */
+    .skill-tag:hover {
+      transform: scale(1.06);
+      border-color: var(--primary-blue);
+      background-color: var(--primary-blue-light);
+      color: var(--primary-blue);
+      box-shadow: 0 4px 12px rgba(91, 112, 131, 0.12);
+    }
+
+    /* ================= 區塊 3：工作／經歷時間軸 ================= */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+      border-left: 2px solid var(--primary-blue);
+      margin-left: 0.5rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.2rem;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(5px);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.45rem;
+      top: 1.6rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--accent-brown);
+      border: 3px solid var(--bg-color);
+    }
+
+    .timeline-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-brown);
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-blue);
+    }
+
+    .timeline-item p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= 區塊 4：專案作品集展示（卡片式布局） ================= */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* 作業規定：卡片 hover 放大與陰影動畫 */
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(91, 112, 131, 0.14);
+      border-color: var(--primary-blue);
+    }
+
+    .project-cover {
+      height: 140px;
+      background-color: var(--primary-blue-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-blue);
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.1rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .project-cover.warm-tone {
+      background-color: #EFECE6;
+      color: var(--accent-brown);
+    }
+
+    .project-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-role {
+      font-size: 0.8rem;
+      color: var(--accent-brown);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-body h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-body p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      flex: 1;
+    }
+
+    .project-link {
+      font-size: 0.88rem;
+      color: var(--primary-blue);
+      font-weight: 500;
+      align-self: flex-start;
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= 頁尾 ================= */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-color);
+    }
+
+    /* ================= 作業規定：響應式設計（寬度 < 600px 手機版） ================= */
+    @media (max-width: 600px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+
+      .nav-links {
+        gap: 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.8rem 1.2rem;
+        gap: 1.5rem;
+      }
+
+      .contact-links {
+        justify-content: center;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr; /* 手機版三欄改為單欄 */
+      }
+
+      section {
+        padding: 2.5rem 0 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="nav-container">
+      <a href="#about" class="logo">楊芷榆.PORTFOLIO</a>
+      <ul class="nav-links">
+        <li><a href="#about">關於我</a></li>
+        <li><a href="#skills">技能專長</a></li>
+        <li><a href="#experience">成長經歷</a></li>
+        <li><a href="#projects">作品集</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 個人資訊區塊 -->
+    <section id="about">
+      <div class="profile-card">
+        <!-- 個人頭像示意圖（SVG 內嵌，離線也能正常顯示） -->
+        <div class="avatar-box">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#5B7083" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+
+            <!-- 這是用來測試 git revert 的暫時註解 -->
