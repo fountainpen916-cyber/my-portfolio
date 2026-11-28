@@ -2,23 +2,20 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
-  <!-- 作業規定：必須包含 viewport 設定以支援手機版響應式設計 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>楊芷榆｜個人簡歷與作品集</title>
+  <title>｜個人簡歷與作品集</title>
   <style>
-    /* ================= 顏色變數 ================= */
     :root {
-      --bg-color: #F7F6F2;          
-      --surface-color: #FFFFFF;     
-      --primary-blue: #5B7083;      
+      --bg-color: #F7F6F2;
+      --surface-color: #FFFFFF;
+      --primary-blue: #5B7083;
       --primary-blue-light: #EBF0F4;
-      --accent-brown: #8C7A6B;     
-      --text-main: #2F363D;         
-      --text-muted: #687078;        
-      --border-color: #E2DFD7;     
+      --accent-brown: #8C7A6B;
+      --text-main: #2F363D;
+      --text-muted: #687078;
+      --border-color: #E2DFD7;
     }
 
-    /* ================= 基礎與平滑捲動設定 ================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -26,7 +23,7 @@
     }
 
     html {
-      scroll-behavior: smooth; /* 作業規定：錨點平滑捲動 */
+      scroll-behavior: smooth;
     }
 
     body {
@@ -37,7 +34,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* 襯線標題字體 */
     h1, h2, h3 {
       font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
       font-weight: 600;
@@ -49,7 +45,6 @@
       color: inherit;
     }
 
-    /* ================= 頂部導覽列 ================= */
     header {
       position: sticky;
       top: 0;
@@ -86,14 +81,12 @@
       font-size: 0.95rem;
       color: var(--text-muted);
       transition: color 0.3s ease;
-      position: relative;
     }
 
     .nav-links a:hover {
       color: var(--primary-blue);
     }
 
-    /* ================= 主要內容容器 ================= */
     main {
       max-width: 960px;
       margin: 0 auto;
@@ -102,7 +95,7 @@
 
     section {
       padding: 4rem 0 2rem;
-      scroll-margin-top: 60px; /* 避免點擊導覽列時標題被遮住 */
+      scroll-margin-top: 60px;
     }
 
     .section-title {
@@ -127,7 +120,6 @@
       margin-bottom: 2rem;
     }
 
-    /* ================= 區塊 1：個人資訊區塊 ================= */
     .profile-card {
       background-color: var(--surface-color);
       border: 1px solid var(--border-color);
@@ -192,11 +184,9 @@
     .contact-btn:hover {
       background-color: var(--primary-blue);
       color: #FFFFFF;
-      transform: translateY(-2px); /* hover 互動效果 */
+      transform: translateY(-2px);
     }
 
-    /* ================= 區塊 2：技能展示區（目前為標籤雲版） ================= */
-    /* 註：之後做 A/B 測試時，可將此區塊改為進度條版 */
     .skills-cloud {
       display: flex;
       flex-wrap: wrap;
@@ -222,7 +212,6 @@
       color: var(--accent-brown);
     }
 
-    /* 作業規定：hover 放大與變色動畫 */
     .skill-tag:hover {
       transform: scale(1.06);
       border-color: var(--primary-blue);
@@ -231,7 +220,6 @@
       box-shadow: 0 4px 12px rgba(91, 112, 131, 0.12);
     }
 
-    /* ================= 區塊 3：工作／經歷時間軸 ================= */
     .timeline {
       position: relative;
       padding-left: 2rem;
@@ -283,7 +271,6 @@
       color: var(--text-muted);
     }
 
-    /* ================= 區塊 4：專案作品集展示（卡片式布局） ================= */
     .projects-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -300,7 +287,6 @@
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
-    /* 作業規定：卡片 hover 放大與陰影動畫 */
     .project-card:hover {
       transform: translateY(-6px);
       box-shadow: 0 12px 24px rgba(91, 112, 131, 0.14);
@@ -360,7 +346,6 @@
       text-decoration: underline;
     }
 
-    /* ================= 頁尾 ================= */
     footer {
       text-align: center;
       padding: 2rem;
@@ -369,7 +354,6 @@
       border-top: 1px solid var(--border-color);
     }
 
-    /* ================= 作業規定：響應式設計（寬度 < 600px 手機版） ================= */
     @media (max-width: 600px) {
       .nav-container {
         flex-direction: column;
@@ -393,7 +377,7 @@
       }
 
       .projects-grid {
-        grid-template-columns: 1fr; /* 手機版三欄改為單欄 */
+        grid-template-columns: 1fr;
       }
 
       section {
@@ -404,7 +388,6 @@
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
   <header>
     <div class="nav-container">
       <a href="#about" class="logo">楊芷榆.PORTFOLIO</a>
@@ -418,20 +401,34 @@
   </header>
 
   <main>
-    <!-- 1. 個人資訊區塊 -->
     <section id="about">
       <div class="profile-card">
-        <!-- 個人頭像示意圖（SVG 內嵌，離線也能正常顯示） -->
         <div class="avatar-box">
           <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#5B7083" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
 
-            <!-- 這是用來測試 git revert 的暫時註解 -->
+        <div class="profile-info">
+          <span class="profile-tag">醫學資訊學程 ｜ 視覺插畫與文字創作者</span>
+          <h1>楊芷榆</h1>
+          <p class="profile-bio">
+            擁有高中三類組生醫背景，目前就讀醫學資訊學程。習慣以理性邏輯拆解資料結構，同時熱愛透過手繪插畫與文字書寫記錄生活細節，期許自己在理性科學與感性美學之間找到平衡。
+          </p>
+          <div class="contact-links">
+            <a href="mailto:415570573@cloud.fju.edu.tw" class="contact-btn">✉ Email 聯絡</a>
+            <a href="https://github.com" target="_blank" class="contact-btn">GitHub</a>
+            <a href="#projects" class="contact-btn">瀏覽作品 ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-               <div class="skills-cloud">
-     <div class="skill-tag">🎨 手繪插畫與視覺紀錄 <span>Drawing</span></div>
-     <div class="skill-tag">✍️ 文字企劃與散文創作 <span>Writing</span></div>
-     <div class="skill-tag">🔬 基礎生醫實驗與觀察 <span>Biology Lab</span></div>
-     <div class="skill-tag">💻 HTML / CSS 響應式網頁 <span>Web Design</span></div>
-     <div class="skill-tag">🌿 Git / GitHub 版本控制 <span>Version Control</span></div>
-     <div class="skill-tag">📐 版面美學與色彩搭配 <span>UI Aesthetics</span></div>
-   </div>
+    <section id="skills">
+      <h2 class="section-title">技能專長</h2>
+      <p class="section-subtitle">Skills & Interests — 跨領域的觀察與表達工具</p>
+      
+      <div class="skills-cloud">
+        <div class="skill-tag">🎨 手繪插畫與視覺紀錄 <span>Drawing</span></div>
+        <div class="skill-tag">✍️ 文字企劃與散文創作 <span>Writing</span></div>
